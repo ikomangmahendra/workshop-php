@@ -1,5 +1,8 @@
 <?php /** @var array $products */ ?>
-<h1 class="text-2xl font-bold mb-4">Products</h1>
+<div class="flex justify-between items-center mb-4">
+    <h1 class="text-2xl font-bold">Products</h1>
+    <a href="/products/create" class="bg-blue-600 text-white px-4 py-2 rounded">Add Product</a>
+</div>
 <table class="w-full text-left border-collapse">
     <thead>
         <tr class="border-b border-gray-300">

@@ -22,6 +22,11 @@ $router->get('/about', [$homeController, 'about']);
 $productController = new ProductController();
 $router->get('/products', [$productController, 'index']);
 $router->get('/product', [$productController, 'show']);
+$router->get('/products/create', [$productController, 'createForm']);
+$router->post('/products/create', [$productController, 'store']);
+$router->get('/product/edit', [$productController, 'editForm']);
+$router->post('/product/edit', [$productController, 'update']);
+$router->post('/product/delete', [$productController, 'destroy']);
 
 $path = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 $router->dispatch($_SERVER['REQUEST_METHOD'], $path);

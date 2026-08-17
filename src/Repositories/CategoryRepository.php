@@ -10,5 +10,8 @@ class CategoryRepository
     {
     }
 
-    // TODO: all(): array - all categories, ordered by name
+    public function all(): array
+    {
+        return $this->pdo->query("SELECT * FROM categories ORDER BY name")->fetchAll(PDO::FETCH_ASSOC);
+    }
 }

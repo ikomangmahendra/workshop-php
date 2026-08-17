@@ -68,7 +68,21 @@ class ProductRepository
         return (int) $this->pdo->lastInsertId();
     }
 
-    // TODO: update(int $id, string $name, float $price, int $quantity, ?string $expiryDate, ?int $categoryId): void
+    public function update(
+        int $id,
+        string $name,
+        float $price,
+        int $quantity,
+        ?string $expiryDate,
+        ?int $categoryId,
+    ): void {
+        $stmt = $this->pdo->prepare(
+            "UPDATE products
+             SET name = ?, price = ?, quantity = ?, expiry_date = ?, category_id = ?
+             WHERE id = ?"
+        );
+        $stmt->execute([$name, $price, $quantity, $expiryDate, $categoryId, $id]);
+    }
 
     public function updateQuantity(int $id, int $quantity): void
     {

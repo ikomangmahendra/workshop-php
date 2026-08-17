@@ -14,3 +14,11 @@
     <dt class="font-semibold">Expiry date</dt>
     <dd><?= htmlspecialchars($product['expiry_date'] ?? 'Not perishable') ?></dd>
 </dl>
+
+<div class="mt-6 flex gap-3">
+    <a href="/product/edit?id=<?= (int) $product['id'] ?>" class="bg-gray-200 px-4 py-2 rounded">Edit</a>
+    <form method="post" action="/product/delete">
+        <input type="hidden" name="id" value="<?= (int) $product['id'] ?>">
+        <button type="submit" class="bg-red-600 text-white px-4 py-2 rounded">Delete</button>
+    </form>
+</div>
