@@ -1,5 +1,12 @@
 <?php
 
+// If this request maps to a real file (e.g. /build/assets/app-XYZ.css),
+// let the built-in PHP server serve it directly instead of routing it.
+$requestedFile = __DIR__ . parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
+if ($_SERVER['REQUEST_URI'] !== '/' && is_file($requestedFile)) {
+    return false;
+}
+
 require __DIR__ . '/../vendor/autoload.php';
 
 use App\Core\Router;
