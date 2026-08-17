@@ -33,10 +33,16 @@ checklist at the end of the lesson first.
 ## Requirements
 
 - PHP 8.4+ (via Laragon)
-- MySQL 8.4 (via Laragon)
+- MariaDB (Laragon's default database engine — MySQL works identically for
+  everything this course does, via PDO)
 - Composer
 - Node.js + npm
 - Git + a GitHub account
 - VS Code (recommended)
 
-Start with [`docs/lessons/session-00.md`](docs/lessons/session-00.md).
+Start with [`docs/lessons/session-00.md`](docs/lessons/session-00.md). There
+are 25 sessions total (Session 0 + Sessions 1-24): Sessions 0-21 are the
+required core scope, Sessions 22-24 are optional stretch features
+(authentication, roles, a reports dashboard). See
+[`docs/tailwind-recipes.md`](docs/tailwind-recipes.md) for the copyable
+Tailwind class patterns used throughout.
