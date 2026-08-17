@@ -4,15 +4,21 @@ namespace App\Controllers;
 
 use App\Core\View;
 use App\Database\Connection;
+use App\Repositories\CategoryRepository;
 use App\Repositories\ProductRepository;
+use App\Product;
+use App\Exceptions\InvalidPriceException;
+use App\Exceptions\InvalidQuantityException;
 
 class ProductController
 {
     private ProductRepository $products;
+    private CategoryRepository $categories;
 
     public function __construct()
     {
         $this->products = new ProductRepository(Connection::get());
+        $this->categories = new CategoryRepository(Connection::get());
     }
 
     public function index(): void
@@ -35,4 +41,11 @@ class ProductController
 
         echo View::render('products/show', ['product' => $product]);
     }
+
+    // TODO: createForm(): void
+    // TODO: store(): void
+    // TODO: editForm(): void
+    // TODO: update(): void
+    // TODO: destroy(): void
+    // TODO: private validate(array $input): array
 }
