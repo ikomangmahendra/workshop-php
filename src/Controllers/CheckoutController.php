@@ -68,6 +68,9 @@ class CheckoutController
     {
         $saleId = (int) ($_GET['sale_id'] ?? 0);
 
+        // TODO: fetch the sale via $this->sales->find(), 404 via
+        // checkout/not-found if null; otherwise render checkout/receipt
+        // with the sale and $this->sales->items($saleId)
         echo View::render('checkout/complete', ['saleId' => $saleId]);
     }
 }

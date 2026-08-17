@@ -25,4 +25,8 @@ class SaleRepository
         );
         $stmt->execute([$saleId, $productId, $quantity, $unitPrice]);
     }
+
+    // TODO: find(int $id): ?array - one sale by id, null if not found
+
+    // TODO: items(int $saleId): array - sale_items JOINed with products for product_name
 }
