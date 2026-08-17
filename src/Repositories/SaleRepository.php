@@ -26,7 +26,25 @@ class SaleRepository
         $stmt->execute([$saleId, $productId, $quantity, $unitPrice]);
     }
 
-    // TODO: find(int $id): ?array - one sale by id, null if not found
+    public function find(int $id): ?array
+    {
+        $stmt = $this->pdo->prepare("SELECT * FROM sales WHERE id = ?");
+        $stmt->execute([$id]);
+        $row = $stmt->fetch(PDO::FETCH_ASSOC);
 
-    // TODO: items(int $saleId): array - sale_items JOINed with products for product_name
+        return $row !== false ? $row : null;
+    }
+
+    public function items(int $saleId): array
+    {
+        $stmt = $this->pdo->prepare(
+            "SELECT sale_items.*, products.name AS product_name
+             FROM sale_items
+             JOIN products ON sale_items.product_id = products.id
+             WHERE sale_items.sale_id = ?"
+        );
+        $stmt->execute([$saleId]);
+
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
 }
