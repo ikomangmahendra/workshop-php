@@ -16,6 +16,7 @@ use App\Controllers\HomeController;
 use App\Controllers\ProductController;
 use App\Controllers\CartController;
 use App\Controllers\CheckoutController;
+use App\Controllers\AuthController;
 
 $router = new Router();
 
@@ -42,6 +43,11 @@ $checkoutController = new CheckoutController();
 $router->get('/checkout', [$checkoutController, 'show']);
 $router->post('/checkout', [$checkoutController, 'process']);
 $router->get('/checkout/complete', [$checkoutController, 'complete']);
+
+$authController = new AuthController();
+$router->get('/login', [$authController, 'showLogin']);
+$router->post('/login', [$authController, 'login']);
+$router->post('/logout', [$authController, 'logout']);
 
 $path = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 $router->dispatch($_SERVER['REQUEST_METHOD'], $path);

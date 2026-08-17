@@ -1,4 +1,13 @@
 <?php
-// TODO: require vendor/autoload.php
-// TODO: read $argv[1] (username) and $argv[2] (password)
-// TODO: use UserRepository to create the user with a hashed password
+
+require __DIR__ . '/../vendor/autoload.php';
+
+use App\Database\Connection;
+use App\Repositories\UserRepository;
+
+[$script, $username, $password] = $argv;
+
+$users = new UserRepository(Connection::get());
+$users->create($username, password_hash($password, PASSWORD_DEFAULT));
+
+echo "User '{$username}' created." . PHP_EOL;

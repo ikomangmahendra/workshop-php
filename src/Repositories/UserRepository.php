@@ -10,7 +10,20 @@ class UserRepository
     {
     }
 
-    // TODO: findByUsername(string $username): ?array
+    public function findByUsername(string $username): ?array
+    {
+        $stmt = $this->pdo->prepare("SELECT * FROM users WHERE username = ?");
+        $stmt->execute([$username]);
+        $row = $stmt->fetch(PDO::FETCH_ASSOC);
 
-    // TODO: create(string $username, string $passwordHash): int
+        return $row !== false ? $row : null;
+    }
+
+    public function create(string $username, string $passwordHash): int
+    {
+        $stmt = $this->pdo->prepare("INSERT INTO users (username, password_hash) VALUES (?, ?)");
+        $stmt->execute([$username, $passwordHash]);
+
+        return (int) $this->pdo->lastInsertId();
+    }
 }
