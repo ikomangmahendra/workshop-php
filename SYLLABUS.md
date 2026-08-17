@@ -35,8 +35,12 @@ course runs long enough for a major version bump to matter.
 
 - **PHP 8.5** (latest stable) — full OOP, no framework
 - **Composer** — used *only* for PSR-4 autoloading, not for pulling in a framework
-- **MySQL 8.4 LTS** via **PDO** (prepared statements throughout — no raw string
-  interpolation into SQL, taught as a hard rule from Session 8 onward)
+- **MariaDB** (Laragon's default database engine, MySQL-protocol-compatible)
+  via **PDO** (prepared statements throughout — no raw string interpolation
+  into SQL, taught as a hard rule from Session 8 onward). PDO's `mysql:` DSN
+  and driver work identically against MariaDB, so nothing in this course
+  changes if a student's Laragon install has MySQL proper instead — the two
+  are interchangeable for everything taught here.
 - **Tailwind CSS v4.3** — CSS-first config (`@import "tailwindcss"`, `@theme`),
   taught as real utility-class fundamentals + a copyable recipe sheet, not a
   pre-built UI kit
@@ -153,10 +157,10 @@ of $47.50 when you add these 3 sample products."
 
 ## 8. Open items for your review
 
-- **MySQL 8.4 LTS vs 9.7 LTS**: recommending 8.4 for wider tutorial/documentation
-  compatibility and a more familiar version-numbering scheme for beginners.
-  9.7 LTS is newer but uses Oracle's new calendar-based versioning track — fine
-  either way, flag if you'd rather standardize on 9.7.
+- ~~MySQL 8.4 vs 9.7 LTS~~ — superseded: the actual dev machine only has
+  **MariaDB 10.11** available (Laragon's default), not MySQL. Since PDO
+  targets MariaDB identically to MySQL, the course now targets MariaDB
+  throughout instead of asking students to swap Laragon's default engine.
 - **25 sessions vs. your "~24" estimate**: Session 0 (setup) pushes the count to
   25; still fits comfortably inside 6 months (~26 weeks) with one buffer week.
 - Branch naming (`session-XX-start`/`session-XX-end`) is my proposed convention —
