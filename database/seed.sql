@@ -1,0 +1,6 @@
+-- Session 8: fill in sample data as described in the lesson.
+-- At least 3 categories, at least 8 products, at least one with an expiry_date.
+
+-- TODO: INSERT INTO categories ...
+
+-- TODO: INSERT INTO products ...
