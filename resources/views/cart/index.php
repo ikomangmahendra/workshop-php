@@ -23,7 +23,7 @@
                         <form method="post" action="/cart/update" class="flex gap-2">
                             <input type="hidden" name="product_id" value="<?= (int) $item['product']['id'] ?>">
                             <input type="number" name="quantity" value="<?= (int) $item['quantity'] ?>" min="0" class="border rounded px-2 py-1 w-16">
-                            <button type="submit" class="bg-gray-200 px-2 py-1 rounded text-sm">Update</button>
+                            <button type="submit" class="bg-gray-200 hover:bg-gray-300 px-2 py-1 rounded text-sm">Update</button>
                         </form>
                     </td>
                     <td class="py-2 pr-4">$<?= number_format($item['subtotal'], 2) ?></td>
@@ -40,5 +40,5 @@
 
     <p class="text-xl font-bold mb-4">Total: $<?= number_format($total, 2) ?></p>
 
-    <a href="/checkout" class="bg-blue-600 text-white px-4 py-2 rounded">Proceed to Checkout</a>
+    <a href="/checkout" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded">Proceed to Checkout</a>
 <?php endif; ?>

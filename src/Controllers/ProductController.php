@@ -136,16 +136,26 @@ class ProductController
             $errors['name'] = 'Name is required.';
         }
 
-        try {
-            new Product(
-                $name !== '' ? $name : 'placeholder',
-                (float) ($input['price'] ?? 0),
-                (int) ($input['quantity'] ?? 0),
-            );
-        } catch (InvalidPriceException $e) {
-            $errors['price'] = $e->getMessage();
-        } catch (InvalidQuantityException $e) {
-            $errors['quantity'] = $e->getMessage();
+        $price = $input['price'] ?? '';
+        if (!is_numeric($price)) {
+            $errors['price'] = 'Price must be a number.';
+        } else {
+            try {
+                new Product('placeholder', (float) $price, 0);
+            } catch (InvalidPriceException $e) {
+                $errors['price'] = $e->getMessage();
+            }
+        }
+
+        $quantity = $input['quantity'] ?? '';
+        if (!is_numeric($quantity)) {
+            $errors['quantity'] = 'Quantity must be a number.';
+        } else {
+            try {
+                new Product('placeholder', 0, (int) $quantity);
+            } catch (InvalidQuantityException $e) {
+                $errors['quantity'] = $e->getMessage();
+            }
         }
 
         return $errors;

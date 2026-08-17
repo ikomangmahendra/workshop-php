@@ -29,5 +29,5 @@
 <p class="text-xl font-bold mb-4">Total: $<?= number_format($total, 2) ?></p>
 
 <form method="post" action="/checkout">
-    <button type="submit" class="bg-green-600 text-white px-6 py-3 rounded font-semibold">Confirm Purchase</button>
+    <button type="submit" class="bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded font-semibold">Confirm Purchase</button>
 </form>

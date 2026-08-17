@@ -21,13 +21,13 @@
         <label class="block font-semibold">Quantity</label>
         <input type="number" name="quantity" value="1" min="1" class="border rounded px-2 py-1 w-20">
     </div>
-    <button type="submit" class="bg-green-600 text-white px-4 py-2 rounded">Add to Cart</button>
+    <button type="submit" class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded">Add to Cart</button>
 </form>
 
 <div class="mt-4 flex gap-3">
-    <a href="/product/edit?id=<?= (int) $product['id'] ?>" class="bg-gray-200 px-4 py-2 rounded">Edit</a>
+    <a href="/product/edit?id=<?= (int) $product['id'] ?>" class="bg-gray-200 hover:bg-gray-300 px-4 py-2 rounded">Edit</a>
     <form method="post" action="/product/delete">
         <input type="hidden" name="id" value="<?= (int) $product['id'] ?>">
-        <button type="submit" class="bg-red-600 text-white px-4 py-2 rounded">Delete</button>
+        <button type="submit" class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded">Delete</button>
     </form>
 </div>

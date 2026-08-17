@@ -1,7 +1,7 @@
 <?php /** @var array $products */ ?>
 <div class="flex justify-between items-center mb-4">
     <h1 class="text-2xl font-bold">Products</h1>
-    <a href="/products/create" class="bg-blue-600 text-white px-4 py-2 rounded">Add Product</a>
+    <a href="/products/create" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded">Add Product</a>
 </div>
 <table class="w-full text-left border-collapse">
     <thead>
