@@ -2,7 +2,14 @@
 
 require __DIR__ . '/../src/Product.php';
 
-// TODO: construct products via the constructor, e.g.
-// $cable = new Product("USB Cable", 4.99, 10);
+$cable = new Product("USB Cable", 4.99, 10);
+$mouse = new Product("Wireless Mouse", 19.99, 3);
 
-// TODO: try $cable->setPrice(-10) then echo $cable->getPrice() to confirm clamping
+echo $cable->describe() . PHP_EOL;
+echo $mouse->describe() . PHP_EOL;
+
+$cable->setPrice(-10);
+echo "Price after setPrice(-10): " . $cable->getPrice() . PHP_EOL;
+
+// Uncommenting the next line would now be a fatal error - price is private:
+// echo $cable->price;

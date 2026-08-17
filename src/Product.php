@@ -2,24 +2,50 @@
 
 class Product
 {
-    // TODO: replace this with a constructor using property promotion:
-    // private string $name, private float $price, private int $quantity
+    public function __construct(
+        private string $name,
+        private float $price,
+        private int $quantity,
+    ) {
+        $this->setPrice($price);
+        $this->setQuantity($quantity);
+    }
 
-    // TODO: getName(), getPrice(), getQuantity()
+    public function getName(): string
+    {
+        return $this->name;
+    }
 
-    // TODO: setPrice(float $price): void - clamp negative values to 0
-    // TODO: setQuantity(int $quantity): void - clamp negative values to 0
+    public function getPrice(): float
+    {
+        return $this->price;
+    }
+
+    public function getQuantity(): int
+    {
+        return $this->quantity;
+    }
+
+    public function setPrice(float $price): void
+    {
+        $this->price = max(0, $price);
+    }
+
+    public function setQuantity(int $quantity): void
+    {
+        $this->quantity = max(0, $quantity);
+    }
 
     public function getTotalValue(): float
     {
-        return $this->price * $this->quantity;
+        return $this->getPrice() * $this->getQuantity();
     }
 
     public function describe(): string
     {
-        $price = number_format($this->price, 2);
+        $price = number_format($this->getPrice(), 2);
         $total = number_format($this->getTotalValue(), 2);
 
-        return "{$this->name}: \${$price} x {$this->quantity} = \${$total}";
+        return "{$this->getName()}: \${$price} x {$this->getQuantity()} = \${$total}";
     }
 }
