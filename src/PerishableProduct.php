@@ -4,12 +4,22 @@ require_once __DIR__ . '/Product.php';
 
 class PerishableProduct extends Product
 {
-    // TODO: constructor taking name, price, quantity, expiryDate
-    // - call parent::__construct() for name/price/quantity
-    // - store expiryDate in a private property
+    public function __construct(
+        string $name,
+        float $price,
+        int $quantity,
+        private string $expiryDate,
+    ) {
+        parent::__construct($name, $price, $quantity);
+    }
 
-    // TODO: getExpiryDate(): string
+    public function getExpiryDate(): string
+    {
+        return $this->expiryDate;
+    }
 
-    // TODO: override describe(): string to append " (expires {expiryDate})"
-    //       to parent::describe()'s output
+    public function describe(): string
+    {
+        return parent::describe() . " (expires {$this->expiryDate})";
+    }
 }
