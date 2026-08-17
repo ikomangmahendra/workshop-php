@@ -17,7 +17,8 @@ No PHP code is written yet beyond a couple of tiny check scripts.
 ## 1. Install Laragon
 
 1. Download Laragon Full from https://laragon.org/download/ and install it.
-2. Open Laragon → click **Start All**. Apache and MySQL should both go green.
+2. Open Laragon → click **Start All**. Apache and MySQL/MariaDB should both go
+   green.
 3. Laragon ships with a recent PHP version by default. We want **PHP 8.4 or
    newer**. In Laragon: `Menu → PHP → Version` to see what's installed. If
    8.4+ isn't listed, use `Menu → PHP → Get More Versions...` (or Laragon's
@@ -28,6 +29,10 @@ No PHP code is written yet beyond a couple of tiny check scripts.
    php -v
    ```
    Confirm it reports **8.4.x or 8.5.x**.
+5. Laragon defaults to **MariaDB**, not MySQL — that's expected and fine.
+   MariaDB speaks the same protocol MySQL does, and PHP's `pdo_mysql`
+   extension (which we use from Session 9 onward) connects to it exactly the
+   same way. You don't need to swap it out for real MySQL for this course.
 
 ## 2. Install Composer
 
@@ -137,11 +142,13 @@ php test-db-connection.php
 ```
 
 Open `test-db-connection.php` and edit the `$host`, `$db`, `$user`, `$pass`
-variables at the top to match your local MySQL setup (Laragon's default is
-usually user `root` with an empty password). You should see `Connected
-successfully to pos_app!`. Don't worry about *how* this script works yet —
-PDO is properly taught in Session 9. For now it's just a working proof that
-PHP can talk to MySQL on your machine.
+variables at the top to match your local MariaDB setup. Laragon's default is
+often user `root` with an empty password, **but check your own setup** —
+Laragon's database panel (or HeidiSQL, bundled with Laragon) shows the actual
+credentials your install is using; use those, not a guess. You should see
+`Connected successfully to pos_app!`. Don't worry about *how* this script
+works yet — PDO is properly taught in Session 9. For now it's just a working
+proof that PHP can talk to your local database.
 
 ## Self-check checklist
 
@@ -154,7 +161,7 @@ PHP can talk to MySQL on your machine.
 - [ ] You created a branch, committed, and pushed it to your fork
 - [ ] `http://localhost:8000` shows your PHP version and confirms `pdo_mysql`
       is loaded
-- [ ] `pos_app` database exists in MySQL
+- [ ] `pos_app` database exists in MariaDB
 - [ ] `php test-db-connection.php` prints `Connected successfully to pos_app!`
 
 If every box is checked, compare your setup notes against `session-00-end`
