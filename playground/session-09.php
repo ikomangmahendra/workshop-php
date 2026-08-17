@@ -2,14 +2,32 @@
 
 require __DIR__ . '/../vendor/autoload.php';
 
-// TODO: connect to pos_app with PDO, ERRMODE_EXCEPTION enabled
+$pdo = new PDO(
+    "mysql:host=127.0.0.1;dbname=pos_app;charset=utf8mb4",
+    "root",
+    "", // adjust to match your own Laragon/MariaDB credentials
+    [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]
+);
 
-// TODO: prepare + execute a SELECT joining products and categories,
-//       filtered by category name using a placeholder
+$categoryName = 'Snacks';
 
-// TODO: fetchAll(PDO::FETCH_ASSOC) and print each product's name and price
+$stmt = $pdo->prepare(
+    "SELECT products.name, products.price
+     FROM products
+     JOIN categories ON products.category_id = categories.id
+     WHERE categories.name = ?"
+);
+$stmt->execute([$categoryName]);
+$products = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-// TODO: prepare + execute an INSERT adding a new category, print lastInsertId()
+echo "Products in {$categoryName}:" . PHP_EOL;
+foreach ($products as $product) {
+    echo "- {$product['name']}: \${$product['price']}" . PHP_EOL;
+}
 
-// Reference only, do not run:
+$insert = $pdo->prepare("INSERT INTO categories (name) VALUES (?)");
+$insert->execute(['Household']);
+echo "New category id: " . $pdo->lastInsertId() . PHP_EOL;
+
+// Reference only, do not run - this is the vulnerable version of the SELECT above:
 // $pdo->query("SELECT * FROM products WHERE name = '{$name}'"); // NEVER DO THIS
