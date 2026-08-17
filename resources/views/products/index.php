@@ -19,7 +19,13 @@
                 <td class="py-2 pr-4"><?= htmlspecialchars($product['name']) ?></td>
                 <td class="py-2 pr-4"><?= htmlspecialchars($product['category_name'] ?? '—') ?></td>
                 <td class="py-2 pr-4">$<?= number_format($product['price'], 2) ?></td>
-                <td class="py-2 pr-4"><?= (int) $product['quantity'] ?></td>
+                <td class="py-2 pr-4">
+                    <?php if ($product['quantity'] < 5): ?>
+                        <span class="text-red-600 font-semibold">Low stock (<?= (int) $product['quantity'] ?>)</span>
+                    <?php else: ?>
+                        <?= (int) $product['quantity'] ?>
+                    <?php endif; ?>
+                </td>
                 <td class="py-2">
                     <a href="/product?id=<?= (int) $product['id'] ?>" class="text-blue-600 hover:underline">View</a>
                 </td>

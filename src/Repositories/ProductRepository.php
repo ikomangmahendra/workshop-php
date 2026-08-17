@@ -90,7 +90,11 @@ class ProductRepository
         $stmt->execute([$quantity, $id]);
     }
 
-    // TODO: decrementQuantity(int $id, int $amount): void - "quantity = quantity - ?"
+    public function decrementQuantity(int $id, int $amount): void
+    {
+        $stmt = $this->pdo->prepare("UPDATE products SET quantity = quantity - ? WHERE id = ?");
+        $stmt->execute([$amount, $id]);
+    }
 
     public function delete(int $id): void
     {

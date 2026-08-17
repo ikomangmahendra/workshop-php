@@ -38,9 +38,14 @@ class CheckoutController
 
         $summary = Cart::summary($this->products);
 
-        // TODO: before creating the sale, loop $summary['items'] and check
-        // each item's quantity against $item['product']['quantity']; if any
-        // exceeds stock, render checkout/show again with an 'error' and return
+        foreach ($summary['items'] as $item) {
+            if ($item['quantity'] > $item['product']['quantity']) {
+                echo View::render('checkout/show', $summary + [
+                    'error' => "Not enough stock for {$item['product']['name']} (only {$item['product']['quantity']} left).",
+                ]);
+                return;
+            }
+        }
 
         $saleId = $this->sales->create($summary['total']);
 
@@ -51,7 +56,7 @@ class CheckoutController
                 $item['quantity'],
                 $item['product']['price'],
             );
-            // TODO: decrement stock for this product
+            $this->products->decrementQuantity($item['product']['id'], $item['quantity']);
         }
 
         Cart::clear();
