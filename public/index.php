@@ -11,12 +11,17 @@ require __DIR__ . '/../vendor/autoload.php';
 
 use App\Core\Router;
 use App\Controllers\HomeController;
+use App\Controllers\ProductController;
 
 $router = new Router();
 
 $homeController = new HomeController();
 $router->get('/', [$homeController, 'index']);
 $router->get('/about', [$homeController, 'about']);
+
+$productController = new ProductController();
+$router->get('/products', [$productController, 'index']);
+$router->get('/product', [$productController, 'show']);
 
 $path = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 $router->dispatch($_SERVER['REQUEST_METHOD'], $path);

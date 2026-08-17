@@ -28,9 +28,29 @@ class ProductRepository
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
-    // TODO: allWithCategoryNames(): array - all products LEFT JOINed with categories
+    public function allWithCategoryNames(): array
+    {
+        return $this->pdo->query(
+            "SELECT products.*, categories.name AS category_name
+             FROM products
+             LEFT JOIN categories ON products.category_id = categories.id
+             ORDER BY products.name"
+        )->fetchAll(PDO::FETCH_ASSOC);
+    }
 
-    // TODO: find(int $id): ?array - one product by id, same join, null if not found
+    public function find(int $id): ?array
+    {
+        $stmt = $this->pdo->prepare(
+            "SELECT products.*, categories.name AS category_name
+             FROM products
+             LEFT JOIN categories ON products.category_id = categories.id
+             WHERE products.id = ?"
+        );
+        $stmt->execute([$id]);
+        $row = $stmt->fetch(PDO::FETCH_ASSOC);
+
+        return $row !== false ? $row : null;
+    }
 
     public function create(
         string $name,

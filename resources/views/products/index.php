@@ -1,1 +1,26 @@
-<!-- TODO: table of $products - name, category (or "—"), price, quantity, "View" link to /product?id={id} -->
+<?php /** @var array $products */ ?>
+<h1 class="text-2xl font-bold mb-4">Products</h1>
+<table class="w-full text-left border-collapse">
+    <thead>
+        <tr class="border-b border-gray-300">
+            <th class="py-2 pr-4">Name</th>
+            <th class="py-2 pr-4">Category</th>
+            <th class="py-2 pr-4">Price</th>
+            <th class="py-2 pr-4">Quantity</th>
+            <th class="py-2"></th>
+        </tr>
+    </thead>
+    <tbody>
+        <?php foreach ($products as $product): ?>
+            <tr class="border-b border-gray-100">
+                <td class="py-2 pr-4"><?= htmlspecialchars($product['name']) ?></td>
+                <td class="py-2 pr-4"><?= htmlspecialchars($product['category_name'] ?? '—') ?></td>
+                <td class="py-2 pr-4">$<?= number_format($product['price'], 2) ?></td>
+                <td class="py-2 pr-4"><?= (int) $product['quantity'] ?></td>
+                <td class="py-2">
+                    <a href="/product?id=<?= (int) $product['id'] ?>" class="text-blue-600 hover:underline">View</a>
+                </td>
+            </tr>
+        <?php endforeach; ?>
+    </tbody>
+</table>
