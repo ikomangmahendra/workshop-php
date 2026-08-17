@@ -1,16 +1,18 @@
 <?php
-// Session 0: just proving PHP + the pdo_mysql extension are working.
-// We'll replace this with a real front controller in Session 11.
 
-$phpVersion = PHP_VERSION;
-$pdoMysqlLoaded = extension_loaded('pdo_mysql') ? 'yes' : 'no';
-?>
-<!doctype html>
-<html>
-<head><title>Environment check</title></head>
-<body>
-    <h1>Environment check</h1>
-    <p>PHP version: <?= htmlspecialchars($phpVersion) ?></p>
-    <p>pdo_mysql extension loaded: <?= htmlspecialchars($pdoMysqlLoaded) ?></p>
-</body>
-</html>
+require __DIR__ . '/../vendor/autoload.php';
+
+use App\Core\Router;
+
+$router = new Router();
+
+$router->get('/', function () {
+    echo "Welcome to the POS app!";
+});
+
+$router->get('/about', function () {
+    echo "A simple point-of-sale app built with native PHP, MariaDB, and Tailwind CSS.";
+});
+
+$path = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
+$router->dispatch($_SERVER['REQUEST_METHOD'], $path);
