@@ -1,5 +1,9 @@
 <?php
 
+require_once __DIR__ . '/Sellable.php';
+require_once __DIR__ . '/Discountable.php';
+
+// TODO: extends Sellable, implements Discountable
 class Product
 {
     public function __construct(
@@ -48,4 +52,9 @@ class Product
 
         return "{$this->getName()}: \${$price} x {$this->getQuantity()} = \${$total}";
     }
+
+    // TODO: getDisplayPrice(): string - required by Sellable, e.g. "$4.99"
+
+    // TODO: applyDiscount(float $percent): float - required by Discountable
+    //       returns the discounted price, does NOT change $this->price
 }
