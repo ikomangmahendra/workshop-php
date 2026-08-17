@@ -16,8 +16,56 @@ class CartController
         $this->products = new ProductRepository(Connection::get());
     }
 
-    // TODO: index(): void
-    // TODO: add(): void
-    // TODO: update(): void
-    // TODO: remove(): void
+    public function index(): void
+    {
+        $items = [];
+        $total = 0.0;
+
+        foreach (Cart::items() as $productId => $quantity) {
+            $product = $this->products->find($productId);
+
+            if ($product === null) {
+                continue;
+            }
+
+            $subtotal = $product['price'] * $quantity;
+            $total += $subtotal;
+            $items[] = [
+                'product' => $product,
+                'quantity' => $quantity,
+                'subtotal' => $subtotal,
+            ];
+        }
+
+        echo View::render('cart/index', ['items' => $items, 'total' => $total]);
+    }
+
+    public function add(): void
+    {
+        $productId = (int) ($_POST['product_id'] ?? 0);
+        $quantity = max(1, (int) ($_POST['quantity'] ?? 1));
+
+        Cart::add($productId, $quantity);
+
+        header('Location: /cart');
+    }
+
+    public function update(): void
+    {
+        $productId = (int) ($_POST['product_id'] ?? 0);
+        $quantity = (int) ($_POST['quantity'] ?? 0);
+
+        Cart::updateQuantity($productId, $quantity);
+
+        header('Location: /cart');
+    }
+
+    public function remove(): void
+    {
+        $productId = (int) ($_POST['product_id'] ?? 0);
+
+        Cart::remove($productId);
+
+        header('Location: /cart');
+    }
 }

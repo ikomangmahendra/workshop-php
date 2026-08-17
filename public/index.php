@@ -1,5 +1,7 @@
 <?php
 
+session_start();
+
 // If this request maps to a real file (e.g. /build/assets/app-XYZ.css),
 // let the built-in PHP server serve it directly instead of routing it.
 $requestedFile = __DIR__ . parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
@@ -12,6 +14,7 @@ require __DIR__ . '/../vendor/autoload.php';
 use App\Core\Router;
 use App\Controllers\HomeController;
 use App\Controllers\ProductController;
+use App\Controllers\CartController;
 
 $router = new Router();
 
@@ -27,6 +30,12 @@ $router->post('/products/create', [$productController, 'store']);
 $router->get('/product/edit', [$productController, 'editForm']);
 $router->post('/product/edit', [$productController, 'update']);
 $router->post('/product/delete', [$productController, 'destroy']);
+
+$cartController = new CartController();
+$router->get('/cart', [$cartController, 'index']);
+$router->post('/cart/add', [$cartController, 'add']);
+$router->post('/cart/update', [$cartController, 'update']);
+$router->post('/cart/remove', [$cartController, 'remove']);
 
 $path = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 $router->dispatch($_SERVER['REQUEST_METHOD'], $path);
