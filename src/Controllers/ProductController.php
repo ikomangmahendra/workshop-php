@@ -2,6 +2,7 @@
 
 namespace App\Controllers;
 
+use App\Core\Auth;
 use App\Core\View;
 use App\Database\Connection;
 use App\Repositories\CategoryRepository;
@@ -44,6 +45,10 @@ class ProductController
 
     public function createForm(): void
     {
+        if (!Auth::requireRole('admin')) {
+            return;
+        }
+
         echo View::render('products/form', [
             'product' => null,
             'categories' => $this->categories->all(),
@@ -53,6 +58,10 @@ class ProductController
 
     public function store(): void
     {
+        if (!Auth::requireRole('admin')) {
+            return;
+        }
+
         $errors = $this->validate($_POST);
 
         if (!empty($errors)) {
@@ -77,6 +86,10 @@ class ProductController
 
     public function editForm(): void
     {
+        if (!Auth::requireRole('admin')) {
+            return;
+        }
+
         $id = (int) ($_GET['id'] ?? 0);
         $product = $this->products->find($id);
 
@@ -95,6 +108,10 @@ class ProductController
 
     public function update(): void
     {
+        if (!Auth::requireRole('admin')) {
+            return;
+        }
+
         $id = (int) ($_POST['id'] ?? 0);
         $errors = $this->validate($_POST);
 
@@ -121,6 +138,10 @@ class ProductController
 
     public function destroy(): void
     {
+        if (!Auth::requireRole('admin')) {
+            return;
+        }
+
         $id = (int) ($_POST['id'] ?? 0);
         $this->products->delete($id);
 

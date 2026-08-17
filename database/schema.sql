@@ -38,3 +38,8 @@ CREATE TABLE users (
     username VARCHAR(50) NOT NULL UNIQUE,
     password_hash VARCHAR(255) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- Session 23 (optional): run this ALTER against your existing pos_app
+-- database - users already has rows in it by this point, this doesn't
+-- recreate the table.
+ALTER TABLE users ADD COLUMN role ENUM('cashier', 'admin') NOT NULL DEFAULT 'cashier';

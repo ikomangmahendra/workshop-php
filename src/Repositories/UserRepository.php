@@ -19,11 +19,12 @@ class UserRepository
         return $row !== false ? $row : null;
     }
 
-    // TODO: add a $role parameter (default 'cashier'), include it in the INSERT
-    public function create(string $username, string $passwordHash): int
+    public function create(string $username, string $passwordHash, string $role = 'cashier'): int
     {
-        $stmt = $this->pdo->prepare("INSERT INTO users (username, password_hash) VALUES (?, ?)");
-        $stmt->execute([$username, $passwordHash]);
+        $stmt = $this->pdo->prepare(
+            "INSERT INTO users (username, password_hash, role) VALUES (?, ?, ?)"
+        );
+        $stmt->execute([$username, $passwordHash, $role]);
 
         return (int) $this->pdo->lastInsertId();
     }

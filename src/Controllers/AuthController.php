@@ -31,7 +31,7 @@ class AuthController
 
         $_SESSION['user_id'] = $user['id'];
         $_SESSION['username'] = $user['username'];
-        // TODO: also set $_SESSION['role'] = $user['role'];
+        $_SESSION['role'] = $user['role'];
 
         header('Location: /products');
     }

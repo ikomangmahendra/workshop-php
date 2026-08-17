@@ -4,7 +4,24 @@ namespace App\Core;
 
 class Auth
 {
-    // TODO: static check(): bool - is a user logged in?
-    // TODO: static role(): ?string
-    // TODO: static requireRole(string $role): bool - 403 + return false if role doesn't match
+    public static function check(): bool
+    {
+        return isset($_SESSION['user_id']);
+    }
+
+    public static function role(): ?string
+    {
+        return $_SESSION['role'] ?? null;
+    }
+
+    public static function requireRole(string $role): bool
+    {
+        if (self::role() !== $role) {
+            http_response_code(403);
+            echo View::render('auth/forbidden');
+            return false;
+        }
+
+        return true;
+    }
 }
