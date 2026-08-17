@@ -1,10 +1,32 @@
--- Session 7: fill in the CREATE TABLE statements described in the lesson.
--- Don't run this yet - Session 8 is where you'll execute it against MariaDB.
+-- POS app schema. Designed in Session 7, executed against MariaDB in Session 8.
 
--- TODO: categories (id, name)
+CREATE TABLE categories (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
--- TODO: products (id, name, price DECIMAL, quantity, expiry_date nullable, category_id -> categories.id)
+CREATE TABLE products (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(150) NOT NULL,
+    price DECIMAL(10, 2) NOT NULL,
+    quantity INT NOT NULL DEFAULT 0,
+    expiry_date DATE NULL,
+    category_id INT NULL,
+    FOREIGN KEY (category_id) REFERENCES categories(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
--- TODO: sales (id, created_at, total DECIMAL)
+CREATE TABLE sales (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    total DECIMAL(10, 2) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
--- TODO: sale_items (id, sale_id -> sales.id, product_id -> products.id, quantity, unit_price DECIMAL)
+CREATE TABLE sale_items (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    sale_id INT NOT NULL,
+    product_id INT NOT NULL,
+    quantity INT NOT NULL,
+    unit_price DECIMAL(10, 2) NOT NULL,
+    FOREIGN KEY (sale_id) REFERENCES sales(id),
+    FOREIGN KEY (product_id) REFERENCES products(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
