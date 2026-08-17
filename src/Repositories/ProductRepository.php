@@ -28,6 +28,10 @@ class ProductRepository
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
+    // TODO: allWithCategoryNames(): array - all products LEFT JOINed with categories
+
+    // TODO: find(int $id): ?array - one product by id, same join, null if not found
+
     public function create(
         string $name,
         float $price,
