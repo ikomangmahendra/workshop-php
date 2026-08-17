@@ -2,9 +2,20 @@
 
 class Product
 {
-    // TODO: declare $name (string), $price (float), $quantity (int) as public properties
+    public string $name;
+    public float $price;
+    public int $quantity;
 
-    // TODO: write getTotalValue(): float — returns price * quantity
+    public function getTotalValue(): float
+    {
+        return $this->price * $this->quantity;
+    }
 
-    // TODO: write describe(): string — e.g. "USB Cable: $4.99 x 10 = $49.90"
+    public function describe(): string
+    {
+        $price = number_format($this->price, 2);
+        $total = number_format($this->getTotalValue(), 2);
+
+        return "{$this->name}: \${$price} x {$this->quantity} = \${$total}";
+    }
 }
