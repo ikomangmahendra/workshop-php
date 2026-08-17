@@ -6,9 +6,6 @@ use App\Repositories\ProductRepository;
 
 class Cart
 {
-    // TODO: static summary(ProductRepository $products): array
-    //       ['items' => [...], 'total' => float], same shape CartController::index() builds today
-
     public static function add(int $productId, int $quantity = 1): void
     {
         $_SESSION['cart'][$productId] = ($_SESSION['cart'][$productId] ?? 0) + $quantity;
@@ -37,5 +34,29 @@ class Cart
     public static function clear(): void
     {
         unset($_SESSION['cart']);
+    }
+
+    public static function summary(ProductRepository $products): array
+    {
+        $items = [];
+        $total = 0.0;
+
+        foreach (self::items() as $productId => $quantity) {
+            $product = $products->find($productId);
+
+            if ($product === null) {
+                continue;
+            }
+
+            $subtotal = $product['price'] * $quantity;
+            $total += $subtotal;
+            $items[] = [
+                'product' => $product,
+                'quantity' => $quantity,
+                'subtotal' => $subtotal,
+            ];
+        }
+
+        return ['items' => $items, 'total' => $total];
     }
 }

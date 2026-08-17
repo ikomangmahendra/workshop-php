@@ -15,6 +15,7 @@ use App\Core\Router;
 use App\Controllers\HomeController;
 use App\Controllers\ProductController;
 use App\Controllers\CartController;
+use App\Controllers\CheckoutController;
 
 $router = new Router();
 
@@ -36,6 +37,11 @@ $router->get('/cart', [$cartController, 'index']);
 $router->post('/cart/add', [$cartController, 'add']);
 $router->post('/cart/update', [$cartController, 'update']);
 $router->post('/cart/remove', [$cartController, 'remove']);
+
+$checkoutController = new CheckoutController();
+$router->get('/checkout', [$checkoutController, 'show']);
+$router->post('/checkout', [$checkoutController, 'process']);
+$router->get('/checkout/complete', [$checkoutController, 'complete']);
 
 $path = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 $router->dispatch($_SERVER['REQUEST_METHOD'], $path);

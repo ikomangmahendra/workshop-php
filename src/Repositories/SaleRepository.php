@@ -10,7 +10,19 @@ class SaleRepository
     {
     }
 
-    // TODO: create(float $total): int - INSERT INTO sales, return lastInsertId
+    public function create(float $total): int
+    {
+        $stmt = $this->pdo->prepare("INSERT INTO sales (total) VALUES (?)");
+        $stmt->execute([$total]);
 
-    // TODO: addItem(int $saleId, int $productId, int $quantity, float $unitPrice): void
+        return (int) $this->pdo->lastInsertId();
+    }
+
+    public function addItem(int $saleId, int $productId, int $quantity, float $unitPrice): void
+    {
+        $stmt = $this->pdo->prepare(
+            "INSERT INTO sale_items (sale_id, product_id, quantity, unit_price) VALUES (?, ?, ?, ?)"
+        );
+        $stmt->execute([$saleId, $productId, $quantity, $unitPrice]);
+    }
 }

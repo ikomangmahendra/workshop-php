@@ -18,26 +18,7 @@ class CartController
 
     public function index(): void
     {
-        $items = [];
-        $total = 0.0;
-
-        foreach (Cart::items() as $productId => $quantity) {
-            $product = $this->products->find($productId);
-
-            if ($product === null) {
-                continue;
-            }
-
-            $subtotal = $product['price'] * $quantity;
-            $total += $subtotal;
-            $items[] = [
-                'product' => $product,
-                'quantity' => $quantity,
-                'subtotal' => $subtotal,
-            ];
-        }
-
-        echo View::render('cart/index', ['items' => $items, 'total' => $total]);
+        echo View::render('cart/index', Cart::summary($this->products));
     }
 
     public function add(): void
