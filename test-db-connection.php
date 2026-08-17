@@ -1,9 +1,11 @@
 <?php
-// Session 0: quick proof that PHP can talk to MySQL on your machine.
+// Session 0: quick proof that PHP can talk to your database.
 // This is intentionally simple - proper PDO usage (prepared statements,
 // error handling, wrapping this in a class) is taught in Session 9.
 //
-// Edit the values below to match your local Laragon MySQL setup.
+// Edit the values below to match your local Laragon setup (MariaDB by
+// default - check Laragon's database panel / HeidiSQL for your actual
+// root password, it isn't always empty).
 
 $host = '127.0.0.1';
 $db   = 'pos_app';
