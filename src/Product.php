@@ -2,9 +2,13 @@
 
 class Product
 {
-    public string $name;
-    public float $price;
-    public int $quantity;
+    // TODO: replace this with a constructor using property promotion:
+    // private string $name, private float $price, private int $quantity
+
+    // TODO: getName(), getPrice(), getQuantity()
+
+    // TODO: setPrice(float $price): void - clamp negative values to 0
+    // TODO: setQuantity(int $quantity): void - clamp negative values to 0
 
     public function getTotalValue(): float
     {
