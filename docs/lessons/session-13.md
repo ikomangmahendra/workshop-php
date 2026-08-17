@@ -92,6 +92,24 @@ setup between it and PHP that's more moving parts than this course needs.
 `npm run dev` (watch mode) rebuilds the CSS file on every save; you just
 refresh the browser tab yourself.
 
+**One more thing the router needs**: once there's a real file under
+`public/build/`, the built-in PHP server needs to serve *that* directly
+instead of routing it through your `Router` (which would 404 it — it has no
+route registered for `/build/assets/app-XYZ.css`). The fix goes at the very
+top of `public/index.php`, before anything else runs:
+
+```php
+$requestedFile = __DIR__ . parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
+if ($_SERVER['REQUEST_URI'] !== '/' && is_file($requestedFile)) {
+    return false; // let the built-in server serve this file as-is
+}
+```
+
+Returning `false` from a router script is PHP's built-in server's signal to
+fall back to serving the requested file normally, if it exists. Without
+this check, every static asset your app ever serves (CSS now, maybe images
+later) would 404.
+
 ## Exercise
 
 1. Run `npm install vite @tailwindcss/vite tailwindcss --save-dev` and create
@@ -104,9 +122,11 @@ refresh the browser tab yourself.
    and add a couple of Tailwind utility classes to the heading (e.g.
    `class="text-3xl font-bold text-blue-600"`) so you can visually confirm
    styles are actually applying, not just that the page loads.
-4. Run `npm run build`, then start the PHP server and check both pages in
+4. Add the static-file passthrough check shown above to the very top of
+   `public/index.php`.
+5. Run `npm run build`, then start the PHP server and check both pages in
    your browser - the heading should render styled, not as plain black text.
-5. Change the Tailwind classes on the heading (try a different color), run
+6. Change the Tailwind classes on the heading (try a different color), run
    `npm run build` again, refresh, and confirm the change took effect.
 
 ## Self-check
