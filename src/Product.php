@@ -2,6 +2,9 @@
 
 namespace App;
 
+use App\Exceptions\InvalidPriceException;
+use App\Exceptions\InvalidQuantityException;
+
 class Product extends Sellable implements Discountable
 {
     public function __construct(
@@ -30,12 +33,20 @@ class Product extends Sellable implements Discountable
 
     public function setPrice(float $price): void
     {
-        $this->price = max(0, $price);
+        if ($price < 0) {
+            throw new InvalidPriceException("Price cannot be negative, got {$price}");
+        }
+
+        $this->price = $price;
     }
 
     public function setQuantity(int $quantity): void
     {
-        $this->quantity = max(0, $quantity);
+        if ($quantity < 0) {
+            throw new InvalidQuantityException("Quantity cannot be negative, got {$quantity}");
+        }
+
+        $this->quantity = $quantity;
     }
 
     public function getTotalValue(): float
