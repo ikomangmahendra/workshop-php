@@ -6,8 +6,8 @@ If your setup matches this, you're ready for Session 1:
   version and confirms `pdo_mysql` is loaded.
 - `test-db-connection.php`, run with `php test-db-connection.php`, prints
   `Connected successfully to pos_app!` after you create the `pos_app`
-  database in MySQL and adjust the `$user`/`$pass` variables to match your
-  local setup.
+  database in MariaDB (Laragon's default) and adjust the `$user`/`$pass`
+  variables to match your local setup.
 - `composer install` completes without errors (an empty `vendor/` is fine —
   we have no real dependencies yet).
 - You have a fork of this repo, a local clone, and at least one commit
