@@ -1,7 +1,6 @@
 <?php
 
-require_once __DIR__ . '/Sellable.php';
-require_once __DIR__ . '/Discountable.php';
+namespace App;
 
 class Product extends Sellable implements Discountable
 {

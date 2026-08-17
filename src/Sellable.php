@@ -1,5 +1,7 @@
 <?php
 
+namespace App;
+
 abstract class Sellable
 {
     abstract public function getQuantity(): int;

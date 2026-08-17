@@ -1,6 +1,8 @@
 <?php
 
-require __DIR__ . '/../src/Product.php';
+require __DIR__ . '/../vendor/autoload.php';
+
+use App\Product;
 
 $cable = new Product("USB Cable", 4.99, 10);
 $mouse = new Product("Wireless Mouse", 19.99, 3);
