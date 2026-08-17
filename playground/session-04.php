@@ -8,4 +8,9 @@ $items = [
     new PerishableProduct("Milk", 2.49, 20, "2026-09-01"),
 ];
 
-// TODO: loop over $items and print isInStock(), getDisplayPrice(), and applyDiscount(20) for each
+foreach ($items as $item) {
+    $inStock = $item->isInStock() ? 'yes' : 'no';
+    $discounted = number_format($item->applyDiscount(20), 2);
+
+    echo "{$item->getName()} | in stock: {$inStock} | price: {$item->getDisplayPrice()} | 20% off: \${$discounted}" . PHP_EOL;
+}

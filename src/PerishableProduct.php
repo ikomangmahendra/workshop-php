@@ -23,6 +23,11 @@ class PerishableProduct extends Product
         return parent::describe() . " (expires {$this->expiryDate})";
     }
 
-    // TODO: override applyDiscount(float $percent): float
-    //       stack an extra flat 10% off on top of the parent's discount
+    public function applyDiscount(float $percent): float
+    {
+        $afterBaseDiscount = parent::applyDiscount($percent);
+        $extraOff = 0.10;
+
+        return $afterBaseDiscount * (1 - $extraOff);
+    }
 }

@@ -3,8 +3,7 @@
 require_once __DIR__ . '/Sellable.php';
 require_once __DIR__ . '/Discountable.php';
 
-// TODO: extends Sellable, implements Discountable
-class Product
+class Product extends Sellable implements Discountable
 {
     public function __construct(
         private string $name,
@@ -53,8 +52,13 @@ class Product
         return "{$this->getName()}: \${$price} x {$this->getQuantity()} = \${$total}";
     }
 
-    // TODO: getDisplayPrice(): string - required by Sellable, e.g. "$4.99"
+    public function getDisplayPrice(): string
+    {
+        return '$' . number_format($this->getPrice(), 2);
+    }
 
-    // TODO: applyDiscount(float $percent): float - required by Discountable
-    //       returns the discounted price, does NOT change $this->price
+    public function applyDiscount(float $percent): float
+    {
+        return $this->getPrice() * (1 - $percent / 100);
+    }
 }
