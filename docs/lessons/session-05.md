@@ -71,8 +71,8 @@ manual per-class requires.
    ```bash
    composer dump-autoload
    ```
-4. In **every** `playground/session-0X.php` script, replace the manual
-   `require __DIR__ . '/../src/...php';` lines with:
+4. In `playground/session-02.php`, `session-03.php`, and `session-04.php`,
+   replace the manual `require __DIR__ . '/../src/...php';` lines with:
    ```php
    require __DIR__ . '/../vendor/autoload.php';
 
@@ -80,10 +80,18 @@ manual per-class requires.
    use App\PerishableProduct;
    // (only import what that script actually uses)
    ```
-5. Re-run each playground script (`php playground/session-01.php` through
-   `session-04.php`) and confirm they all still produce the exact same
+5. Re-run those three scripts and confirm they still produce the exact same
    output as before — this is a pure refactor, behavior shouldn't change at
    all.
+6. **Retire `playground/session-01.php`.** It was already out of date before
+   today: it calls `new Product()` with no arguments and sets properties
+   directly (`$cable->name = ...`), but since Session 2's constructor and
+   private properties, that code hasn't actually run. This isn't something
+   today's refactor broke — it's a pre-existing mismatch we're cleaning up
+   now. Delete the file. If you ever want to see Session 1's original
+   working version, check out the `session-01-end` branch — that's the
+   proper way to look at a past session's code, not by re-running an old
+   script against today's classes.
 
 ## Self-check
 
