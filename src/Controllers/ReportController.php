@@ -16,5 +16,16 @@ class ReportController
         $this->reports = new ReportRepository(Connection::get());
     }
 
-    // TODO: index(): void - guard with Auth::requireRole('admin'), render reports/index
+    public function index(): void
+    {
+        if (!Auth::requireRole('admin')) {
+            return;
+        }
+
+        echo View::render('reports/index', [
+            'totals' => $this->reports->totals(),
+            'salesByDay' => $this->reports->salesByDay(),
+            'topProducts' => $this->reports->topProducts(),
+        ]);
+    }
 }

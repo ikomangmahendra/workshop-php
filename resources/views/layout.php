@@ -11,6 +11,9 @@
         <a href="/products" class="hover:underline">Products</a>
         <a href="/cart" class="hover:underline">Cart</a>
         <a href="/about" class="hover:underline">About</a>
+        <?php if (\App\Core\Auth::role() === 'admin'): ?>
+            <a href="/reports" class="hover:underline">Reports</a>
+        <?php endif; ?>
         <span class="flex-1"></span>
         <?php if (isset($_SESSION['username'])): ?>
             <span>Logged in as <?= htmlspecialchars($_SESSION['username']) ?></span>

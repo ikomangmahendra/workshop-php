@@ -17,6 +17,7 @@ use App\Controllers\ProductController;
 use App\Controllers\CartController;
 use App\Controllers\CheckoutController;
 use App\Controllers\AuthController;
+use App\Controllers\ReportController;
 
 $router = new Router();
 
@@ -48,6 +49,9 @@ $authController = new AuthController();
 $router->get('/login', [$authController, 'showLogin']);
 $router->post('/login', [$authController, 'login']);
 $router->post('/logout', [$authController, 'logout']);
+
+$reportController = new ReportController();
+$router->get('/reports', [$reportController, 'index']);
 
 $path = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 $router->dispatch($_SERVER['REQUEST_METHOD'], $path);
